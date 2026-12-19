@@ -13,6 +13,10 @@
         box-sizing: border-box;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         font-family: "Segoe UI", Arial, sans-serif;
         background-color: #f4f7f0;
@@ -51,7 +55,7 @@
       nav ul {
         list-style: none;
         display: flex;
-        gap: 30px;
+        gap: 28px;
       }
 
       nav a {
@@ -127,6 +131,18 @@
         z-index: 1;
         max-width: 700px;
         padding: 0 20px;
+        animation: fadeIn 1.2s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .hero-content h1 {
@@ -144,6 +160,38 @@
       .hero-content .donate-btn {
         font-size: 1.1rem;
         padding: 14px 34px;
+      }
+
+      /* СТАТИСТИКА */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        max-width: 1100px;
+        margin: -40px auto 0;
+        padding: 0 40px;
+        position: relative;
+        z-index: 5;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .stat-number {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: #2d5016;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: #555;
+        margin-top: 6px;
       }
 
       /* СЕКЦИИ */
@@ -193,6 +241,30 @@
         font-size: 0.97rem;
       }
 
+      /* ГАЛЕРЕЯ */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+
+      .gallery img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        cursor: pointer;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.04);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      }
+
       /* КАК ПОМОЧЬ (список) */
       .help-list {
         max-width: 800px;
@@ -208,10 +280,66 @@
         border-radius: 0 12px 12px 0;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         font-size: 1.05rem;
+        transition: transform 0.2s;
+      }
+
+      .help-list li:hover {
+        transform: translateX(6px);
       }
 
       .help-list li strong {
         color: #2d5016;
+      }
+
+      /* ПОДПИСКА */
+      .subscribe {
+        background: #e8f0e0;
+        border-radius: 20px;
+        padding: 40px 25px;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .subscribe p {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .subscribe-form {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .subscribe-form input {
+        padding: 12px 18px;
+        border: 1px solid #b7c9a5;
+        border-radius: 30px;
+        font-size: 1rem;
+        min-width: 260px;
+        outline: none;
+      }
+
+      .subscribe-form input:focus {
+        border-color: #4a7c2f;
+        box-shadow: 0 0 0 3px rgba(74, 124, 47, 0.15);
+      }
+
+      .subscribe-form button {
+        background: #2d5016;
+        color: white;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .subscribe-form button:hover {
+        background: #3f6b20;
       }
 
       /* КОНТАКТЫ */
@@ -247,6 +375,36 @@
         padding: 25px 20px;
         font-size: 0.95rem;
         margin-top: 40px;
+      }
+
+      /* КНОПКА НАВЕРХ */
+      .to-top {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #4a7c2f;
+        color: white;
+        border: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        transition:
+          background 0.3s,
+          transform 0.2s;
+        display: none;
+        z-index: 999;
+      }
+
+      .to-top:hover {
+        background: #2d5016;
+        transform: translateY(-4px);
+      }
+
+      .to-top.show {
+        display: block;
       }
 
       /* АДАПТИВ */
@@ -285,6 +443,11 @@
           padding: 50px 20px;
         }
 
+        .stats {
+          margin-top: 0;
+          padding: 20px;
+        }
+
         h2 {
           font-size: 1.7rem;
         }
@@ -303,6 +466,7 @@
         <ul>
           <li><a href="#home">Главная</a></li>
           <li><a href="#problems">Проблемы</a></li>
+          <li><a href="#gallery">Галерея</a></li>
           <li><a href="#help">Как помочь</a></li>
           <li><a href="#contacts">Контакты</a></li>
         </ul>
@@ -343,6 +507,26 @@
       </div>
     </div>
 
+    <!-- СТАТИСТИКА -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number">1 200+</div>
+        <div class="stat-label">Спасённых бобров</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">85</div>
+        <div class="stat-label">Волонтёров по всей стране</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">42</div>
+        <div class="stat-label">Восстановленных водоёма</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">7 лет</div>
+        <div class="stat-label">Защищаем природу</div>
+      </div>
+    </div>
+
     <!-- ПРОБЛЕМЫ -->
     <section id="problems">
       <h2>С какими проблемами сталкиваются бобры</h2>
@@ -378,6 +562,37 @@
       </div>
     </section>
 
+    <!-- ГАЛЕРЕЯ -->
+    <section id="gallery">
+      <h2>Бобры в дикой природе</h2>
+      <div class="gallery">
+        <img
+          src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=600&q=80"
+          alt="Бобр в воде"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80"
+          alt="Лес и река"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80"
+          alt="Лесная тропа"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80"
+          alt="Туман над водой"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80"
+          alt="Солнце сквозь деревья"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&q=80"
+          alt="Горная река"
+        />
+      </div>
+    </section>
+
     <!-- КАК ПОМОЧЬ -->
     <section id="help">
       <h2>Как ты можешь помочь</h2>
@@ -405,6 +620,28 @@
       </ul>
     </section>
 
+    <!-- ПОДПИСКА -->
+    <section id="subscribe">
+      <h2>Будь в курсе новостей</h2>
+      <div class="subscribe">
+        <p>
+          Подпишись на рассылку — будем рассказывать о новых спасённых бобрах и
+          акциях помощи.
+        </p>
+        <form
+          class="subscribe-form"
+          onsubmit="
+            event.preventDefault();
+            alert('Спасибо за подписку! 🦫');
+            this.reset();
+          "
+        >
+          <input type="email" placeholder="Ваш email" required />
+          <button type="submit">Подписаться</button>
+        </form>
+      </div>
+    </section>
+
     <!-- КОНТАКТЫ -->
     <section id="contacts">
       <h2>Свяжись с нами</h2>
@@ -425,5 +662,24 @@
         © 2026 Защита бобров. Все права защищены. Сделано с любовью к природе 🦫
       </p>
     </footer>
+
+    <!-- КНОПКА НАВЕРХ -->
+    <button class="to-top" id="toTop" title="Наверх">↑</button>
+
+    <script>
+      const toTop = document.getElementById("toTop");
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 400) {
+          toTop.classList.add("show");
+        } else {
+          toTop.classList.remove("show");
+        }
+      });
+
+      toTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
   </body>
 </html>
