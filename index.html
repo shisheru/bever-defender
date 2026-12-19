@@ -13,8 +13,12 @@
 
       body {
         font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #f4f7f0;
+        color: #222;
+        line-height: 1.6;
       }
 
+      /* ШАПКА */
       header {
         background: linear-gradient(135deg, #2d5016 0%, #4a7c2f 100%);
         color: white;
@@ -96,26 +100,197 @@
         transform: scale(1.05);
       }
 
+      /* ГЕРОЙ-БЛОК */
+      .hero {
+        background: url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80")
+          center/cover no-repeat;
+        height: 500px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        padding: 0 20px;
+      }
+
+      .hero-content h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      }
+
+      .hero-content p {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      .hero-content .donate-btn {
+        font-size: 1.1rem;
+        padding: 14px 34px;
+      }
+
+      /* СЕКЦИИ */
+      section {
+        padding: 70px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+        color: #2d5016;
+        text-align: center;
+      }
+
+      /* ПРОБЛЕМЫ (карточки) */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      }
+
+      .card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+        color: #2d5016;
+      }
+
+      .card p {
+        color: #444;
+        font-size: 0.97rem;
+      }
+
+      /* КАК ПОМОЧЬ (список) */
+      .help-list {
+        max-width: 800px;
+        margin: 0 auto;
+        list-style: none;
+      }
+
+      .help-list li {
+        background: white;
+        border-left: 5px solid #4a7c2f;
+        padding: 18px 24px;
+        margin-bottom: 14px;
+        border-radius: 0 12px 12px 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        font-size: 1.05rem;
+      }
+
+      .help-list li strong {
+        color: #2d5016;
+      }
+
+      /* КОНТАКТЫ */
+      .contacts {
+        text-align: center;
+        background: #e8f0e0;
+        border-radius: 20px;
+        padding: 40px 20px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .contacts p {
+        font-size: 1.1rem;
+        margin: 8px 0;
+      }
+
+      .contacts a {
+        color: #2d5016;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .contacts a:hover {
+        text-decoration: underline;
+      }
+
+      /* ПОДВАЛ */
+      footer {
+        background: #2d5016;
+        color: #d8e6c8;
+        text-align: center;
+        padding: 25px 20px;
+        font-size: 0.95rem;
+        margin-top: 40px;
+      }
+
+      /* АДАПТИВ */
       @media (max-width: 768px) {
         header {
-          padding: 0 20px;
+          padding: 15px 20px;
           flex-wrap: wrap;
           height: auto;
           min-height: 80px;
+          gap: 10px;
         }
 
         nav ul {
           gap: 15px;
           font-size: 0.9rem;
+          flex-wrap: wrap;
         }
 
         .logo {
           font-size: 1.1rem;
         }
+
+        .hero {
+          height: 400px;
+        }
+
+        .hero-content h1 {
+          font-size: 2rem;
+        }
+
+        .hero-content p {
+          font-size: 1rem;
+        }
+
+        section {
+          padding: 50px 20px;
+        }
+
+        h2 {
+          font-size: 1.7rem;
+        }
       }
     </style>
   </head>
   <body>
+    <!-- ШАПКА -->
     <header>
       <div class="logo">
         <span class="logo-icon">🦫</span>
@@ -125,7 +300,6 @@
       <nav>
         <ul>
           <li><a href="#home">Главная</a></li>
-          <li><a href="#about">О нас</a></li>
           <li><a href="#problems">Проблемы</a></li>
           <li><a href="#help">Как помочь</a></li>
           <li><a href="#contacts">Контакты</a></li>
@@ -134,5 +308,100 @@
 
       <button class="donate-btn">Помочь бобрам</button>
     </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div class="hero" id="home">
+      <div class="hero-content">
+        <h1>Сохраним бобров вместе</h1>
+        <p>
+          Бобры — ключевые инженеры экосистемы. Их защита — это защита рек,
+          лесов и будущего нашей природы.
+        </p>
+        <button class="donate-btn">Стать волонтёром</button>
+      </div>
+    </div>
+
+    <!-- ПРОБЛЕМЫ -->
+    <section id="problems">
+      <h2>С какими проблемами сталкиваются бобры</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>🏞️ Разрушение среды обитания</h3>
+          <p>
+            Вырубка лесов, осушение болот и строительство плотин человеком
+            лишают бобров их естественных домов и мест для жизни.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🎣 Браконьерство</h3>
+          <p>
+            Несмотря на охранный статус во многих регионах, бобров продолжают
+            незаконно отлавливать ради меха и мяса.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🌊 Загрязнение водоёмов</h3>
+          <p>
+            Промышленные стоки и бытовой мусор отравляют воду, в которой живут
+            бобры, вызывая болезни и сокращение популяции.
+          </p>
+        </div>
+        <div class="card">
+          <h3>🚧 Конфликты с людьми</h3>
+          <p>
+            Из-за строительства плотин бобров часто считают вредителями и
+            уничтожают, вместо того чтобы гуманно переселять.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- КАК ПОМОЧЬ -->
+    <section id="help">
+      <h2>Как ты можешь помочь</h2>
+      <ul class="help-list">
+        <li>
+          <strong>Участвуй в волонтёрских выездах</strong> — помогай расчищать
+          водоёмы и устанавливать защитные ограждения.
+        </li>
+        <li>
+          <strong>Поддержи финансово</strong> — пожертвования идут на корм,
+          ветеринарную помощь и переселение бобров.
+        </li>
+        <li>
+          <strong>Распространяй информацию</strong> — рассказывай в соцсетях о
+          важности бобров для экосистемы.
+        </li>
+        <li>
+          <strong>Сообщай о браконьерстве</strong> — если ты стал свидетелем
+          незаконной охоты, обратись в природоохранные органы.
+        </li>
+        <li>
+          <strong>Береги воду и леса</strong> — простое ответственное отношение
+          к природе уже спасает жизни бобров.
+        </li>
+      </ul>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contacts">
+      <h2>Свяжись с нами</h2>
+      <div class="contacts">
+        <p>
+          📧 Email:
+          <a href="mailto:info@beaver-protect.ru">info@beaver-protect.ru</a>
+        </p>
+        <p>📞 Телефон: <a href="tel:+78001234567">+7 (800) 123-45-67</a></p>
+        <p>🌐 Telegram: <a href="#">@beaver_protect</a></p>
+        <p>📍 Адрес: г. Москва, ул. Природная, д. 10</p>
+      </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+      <p>
+        © 2026 Защита бобров. Все права защищены. Сделано с любовью к природе 🦫
+      </p>
+    </footer>
   </body>
 </html>
